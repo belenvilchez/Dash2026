@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evolución Q1 2026 · Customer Success AR</title>
+    <meta
+      name="description"
+      content="Dashboard de evolución del equipo Customer Success AR. Métricas Unknown, Warning y Churn por Account Manager y segmento."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: {
+                950: "#030B2E",
+                900: "#061445",
+                800: "#0A2168",
+                700: "#102E8A",
+              },
+              accent: {
+                DEFAULT: "#3B82F6",
+                400: "#60A5FA",
+                300: "#93C5FD",
+                200: "#BFDBFE",
+              },
+              foreground: "#FFFFFF",
+              muted: "#A6B3D1",
+              subtle: "#6E7FA8",
+              line: "rgba(255,255,255,0.10)",
+              "line-strong": "rgba(255,255,255,0.18)",
+              "surface-raised": "rgba(255,255,255,0.04)",
+              "surface-card": "rgba(255,255,255,0.06)",
+              "surface-hover": "rgba(255,255,255,0.09)",
+              success: "#34D399",
+              warning: "#FBBF24",
+              danger: "#F87171",
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            letterSpacing: { tighter2: "-0.035em" },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --ink-950: #030b2e;
+      }
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--ink-950);
+        color: #fff;
+      }
+      body {
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+        background-color: var(--ink-950);
+        color: #fff;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      button,
+      a {
+        transition-property: transform, background-color, color, box-shadow, border-color, opacity;
+        transition-duration: 300ms;
+      }
+      ::selection {
+        background-color: #60a5fa;
+        color: #03102a;
+      }
+      .text-brand-gradient {
+        background: linear-gradient(90deg, #ffffff 0%, #bfdbfe 35%, #60a5fa 75%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .glass {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05) 0%,
+          rgba(255, 255, 255, 0.02) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+      }
+      .glass-hover:hover {
+        border-color: rgba(96, 165, 250, 0.4);
+        background: linear-gradient(
+          180deg,
+          rgba(96, 165, 250, 0.08) 0%,
+          rgba(255, 255, 255, 0.03) 100%
+        );
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #061445;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(96, 165, 250, 0.25);
+        border-radius: 6px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(96, 165, 250, 0.45);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 700ms ease-out, transform 700ms ease-out;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .hero-bg {
+        background-color: #030b2e;
+        background-image: radial-gradient(
+          900px 600px at 100% 0%,
+          rgba(59, 130, 246, 0.32) 0%,
+          rgba(30, 64, 175, 0.1) 35%,
+          rgba(3, 11, 46, 0) 65%
+        );
+      }
+    </style>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js" crossorigin></script>
+    <script src="https://unpkg.com/recharts@2.15.3/umd/Recharts.js" crossorigin></script>
+  </head>
+  <body class="bg-ink-950 text-foreground antialiased">
+    <main class="min-h-screen bg-ink-950 text-foreground">
+      <!-- ================= NAVBAR ================= -->
+      <header
+        id="navbar"
+        class="fixed top-0 z-50 w-full border-b border-transparent bg-transparent transition-all duration-500"
+      >
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-8 py-6 md:px-16">
+          <a
+            href="https://www.tiendanube.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Tiendanube Evolución"
+            id="nav-logo"
+            class="pointer-events-none inline-flex items-center opacity-0 transition-all duration-500 hover:scale-[1.02]"
+          >
+            <span class="flex flex-col leading-none text-sm">
+              <span class="font-medium tracking-tight">tiendanube</span>
+              <span class="mt-1 text-[0.72em] font-light tracking-tight text-foreground/90"
+                >evolución</span
+              >
+            </span>
+          </a>
+          <nav class="hidden items-center gap-7 md:flex">
+            <a href="#vision" class="text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground">Visión</a>
+            <a href="#global" class="text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground">Global</a>
+            <a href="#segmentos" class="text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground">Segmentos</a>
+            <a href="#ams" class="text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground">Account Managers</a>
+            <a href="#ecosistema" class="text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground">Ecosistema</a>
+          </nav>
+          <a
+            href="#global"
+            class="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface-card/60 px-4 py-1.5 text-sm font-medium text-foreground backdrop-blur-sm transition-all duration-300 hover:border-accent-400/60 hover:bg-surface-hover"
+          >
+            Ver métricas
+            <span aria-hidden class="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- ================= HERO ================= -->
+      <section id="vision" class="relative isolate overflow-hidden border-b border-line/60">
+        <div aria-hidden class="pointer-events-none absolute inset-0 -z-10 hero-bg"></div>
+        <div
+          aria-hidden
+          class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-accent/20 blur-[120px]"
+        ></div>
+
+        <div
+          class="mx-auto flex min-h-[640px] max-w-7xl flex-col justify-between px-8 py-20 md:min-h-[720px] md:px-16 md:py-24 lg:min-h-[780px] lg:py-28"
+        >
+          <div class="max-w-4xl">
+            <div class="reveal">
+              <span class="inline-flex flex-col leading-[1.1] text-[1.6rem] md:text-[1.85rem]">
+                <span class="font-medium tracking-tight">tiendanube</span>
+                <span class="text-[0.72em] font-light tracking-tight text-foreground/90">evolución</span>
+              </span>
+            </div>
+
+            <h1
+              class="reveal mt-16 text-5xl font-bold uppercase leading-[1.02] tracking-tighter2 text-foreground md:mt-20 md:text-7xl lg:text-[5.5rem]"
+              style="transition-delay: 140ms"
+            >
+              Success
+              <span class="inline-block bg-gradient-to-r from-white via-[#BFDBFE] to-[#3B82F6] bg-clip-text text-transparent">AR</span>
+            </h1>
+
+            <p
+              class="reveal mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+              style="transition-delay: 220ms"
+            >
+              Evolución de Unknown, Warning y Churn del equipo Customer Success en Q1 2026.
+              Vista global, por segmento y por Account Manager.
+            </p>
+          </div>
+
+          <div
+            class="reveal mt-16 flex items-center gap-8 md:mt-20"
+            style="transition-delay: 320ms"
+          >
+            <a
+              href="#global"
+              aria-label="Ir al panel global"
+              class="group relative inline-flex h-14 w-14 items-center justify-center rounded-full border border-accent-400/60 bg-transparent text-foreground transition-all duration-300 hover:scale-105 hover:border-accent-300 hover:bg-accent-400/10"
+            >
+              <svg
+                class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#ams" class="text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground">Explorar por Account Manager</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TARGETS BANNER ================= -->
+      <section class="border-b border-line bg-ink-950">
+        <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+          <div class="reveal mb-12 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">Nuestros objetivos Q1</span>
+            <h2 class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              Los 4 KPIs que <span class="text-brand-gradient">movemos cada semana</span>
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" id="targets-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= GLOBAL SECTION ================= -->
+      <section id="global" class="relative border-b border-line">
+        <div
+          aria-hidden
+          class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_0%_0%,rgba(59,130,246,0.12),transparent_60%)]"
+        ></div>
+        <div class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+          <div class="reveal mb-12 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">Panel global</span>
+            <h2 class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              Cómo viene evolucionando <span class="text-brand-gradient">el equipo</span>
+            </h2>
+            <p class="max-w-2xl text-base leading-relaxed text-muted">
+              Últimos valores reportados vs primer semana del Q1. Todos los datos provienen
+              directamente del tablero OKRs Q1-2026.
+            </p>
+          </div>
+
+          <div id="global-stats" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+          <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="glass rounded-2xl p-6">
+              <div class="mb-5 flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-lg font-bold text-foreground">Unknown como % de la base</h3>
+                  <p class="text-sm text-muted">Objetivo: quedarnos bajo el 10%.</p>
+                </div>
+                <span
+                  id="base-badge"
+                  class="inline-flex items-center gap-1 rounded-full border border-line-strong bg-surface-raised px-3 py-1 text-xs font-semibold text-muted"
+                ></span>
+              </div>
+              <div id="chart-unk-pct" style="width: 100%; height: 240px"></div>
+            </div>
+            <div class="glass rounded-2xl p-6">
+              <div class="mb-5"><h3 class="text-lg font-bold text-foreground">Share de GMV en riesgo</h3><p class="text-sm text-muted">Unknown y Warning sobre GMV total.</p></div>
+              <div id="chart-gmv-risk" style="width: 100%; height: 240px"></div>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="glass rounded-2xl p-6">
+              <div class="mb-5"><h3 class="text-lg font-bold text-foreground">Unknown por Tier</h3><p class="text-sm text-muted">Dónde está concentrada la deuda operativa.</p></div>
+              <div id="chart-tiers" style="width: 100%; height: 240px"></div>
+            </div>
+            <div class="glass rounded-2xl p-6">
+              <div class="mb-5">
+                <h3 class="text-lg font-bold text-foreground">Crecimiento de la base</h3>
+                <p id="merchants-hint" class="text-sm text-muted"></p>
+              </div>
+              <div id="chart-merchants" style="width: 100%; height: 240px"></div>
+            </div>
+          </div>
+
+          <div
+            id="global-footer"
+            class="mt-5 grid grid-cols-1 gap-3 rounded-2xl border border-line bg-surface-raised p-5 text-sm text-muted md:grid-cols-3"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ================= SEGMENTOS ================= -->
+      <section id="segmentos" class="relative border-b border-line">
+        <div
+          aria-hidden
+          class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_100%_100%,rgba(99,102,241,0.14),transparent_60%)]"
+        ></div>
+        <div class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+          <div class="reveal mb-12 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">Segmentos</span>
+            <h2 class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              Promedios por tier · <span class="text-brand-gradient">benchmark rápido</span>
+            </h2>
+            <p class="max-w-2xl text-base leading-relaxed text-muted">
+              Usamos el promedio del segmento como línea base para comparar el desempeño individual
+              de cada Account Manager.
+            </p>
+          </div>
+          <div id="tiers-grid" class="grid grid-cols-1 gap-5 lg:grid-cols-3"></div>
+          <div class="glass mt-8 rounded-2xl p-6">
+            <div class="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold text-foreground">Unknown GMV promedio · por segmento</h3>
+                <p class="text-sm text-muted">Comparativa semana a semana entre T1, T2 y T3.</p>
+              </div>
+              <div id="tiers-legend" class="flex items-center gap-4 text-xs text-muted"></div>
+            </div>
+            <div id="chart-tiers-comp" style="width: 100%; height: 280px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= AM EXPLORER ================= -->
+      <section id="ams-wrapper" class="relative border-b border-line">
+        <div
+          aria-hidden
+          class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_0%_50%,rgba(59,130,246,0.1),transparent_60%)]"
+        ></div>
+        <div class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+          <div class="reveal mb-12 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">Account Managers</span>
+            <h2 class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              Evolución individual · <span class="text-brand-gradient">comparada con su segmento</span>
+            </h2>
+            <p class="max-w-2xl text-base leading-relaxed text-muted">
+              Elegí un AM para ver su serie semanal. La línea punteada es el promedio de sus pares
+              del mismo Tier durante el Q1.
+            </p>
+          </div>
+          <div id="ams" class="space-y-8"></div>
+        </div>
+      </section>
+
+      <!-- ================= ECOSISTEMA ================= -->
+      <section id="ecosistema" class="relative border-b border-line bg-ink-950 text-foreground">
+        <div
+          aria-hidden
+          class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(1000px_600px_at_50%_0%,rgba(59,130,246,0.12),transparent_60%)]"
+        ></div>
+        <div class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+          <div class="reveal mb-12 flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">Ecosistema</span>
+            <h2 class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              Productos que <span class="text-brand-gradient">potencian a cada merchant</span>
+            </h2>
+            <p class="max-w-2xl text-base leading-relaxed text-muted">
+              Cuatro piezas del ecosistema Tiendanube Evolución que los AMs apalancan para sostener
+              Unknown bajo y evitar Churn.
+            </p>
+          </div>
+          <div id="eco-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
+      </section>
+
+      <!-- ================= FOOTER ================= -->
+      <footer class="bg-ink-950">
+        <div
+          class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-12 text-sm text-muted lg:flex-row lg:items-center lg:justify-between lg:px-10"
+        >
+          <a
+            href="https://www.tiendanube.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 transition-transform duration-300 hover:scale-[1.02]"
+            aria-label="Tiendanube Evolución"
+          >
+            <span class="flex flex-col leading-none text-sm">
+              <span class="font-medium tracking-tight">tiendanube</span>
+              <span class="mt-1 text-[0.72em] font-light tracking-tight text-foreground/90">evolución</span>
+            </span>
+          </a>
+          <div>Customer Success AR · Dashboard interno Q1 2026</div>
+          <div class="text-xs text-subtle">Datos OKRs Q1-2026 · Evolución semanal · Actualizado 2026-03</div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ================= DATA ================= -->
+    <script>
+      // ---------- Globales Q1 ----------
+      const TARGETS = {
+        totalMerchants: 600,
+        unknownShareMerchantsMax: 0.1,
+        unknownShareGmvMax: 0.05,
+        warningShareGmvMax: 0.05,
+        churnMax: 0,
+      };
+
+      const GLOBAL_DATA = [
+        { date: "2026-01-05", totalMerchants: 435, unknownTotal: 54, unknownPct: 0.1241, unknownT1: 2, unknownT2: 28, unknownT3: 24, unknownGMV: 0.105, warningTotal: 4, warningT1: 1, warningT2: 2, warningT3: 1, warningGMV: 0.007, notUnk: 60, reverted: 0, churn: 0 },
+        { date: "2026-01-12", totalMerchants: 436, unknownTotal: 75, unknownPct: 0.172, unknownT1: 2, unknownT2: 40, unknownT3: 33, unknownGMV: 0.127, warningTotal: 4, warningT1: 1, warningT2: 2, warningT3: 1, warningGMV: 0.01, notUnk: 60, reverted: 0, churn: 0 },
+        { date: "2026-01-19", totalMerchants: 436, unknownTotal: 99, unknownPct: 0.227, unknownT1: 9, unknownT2: 50, unknownT3: 40, unknownGMV: 0.201, warningTotal: 4, warningT1: 1, warningT2: 2, warningT3: 1, warningGMV: 0.01, notUnk: 61, reverted: 0, churn: 0 },
+        { date: "2026-01-26", totalMerchants: 444, unknownTotal: 101, unknownPct: 0.2275, unknownT1: 7, unknownT2: 46, unknownT3: 45, unknownGMV: 0.199, warningTotal: 4, warningT1: 1, warningT2: 2, warningT3: 1, warningGMV: 0.009, notUnk: 61, reverted: 0, churn: 0 },
+        { date: "2026-02-02", totalMerchants: 448, unknownTotal: 104, unknownPct: 0.2321, unknownT1: 7, unknownT2: 47, unknownT3: 50, unknownGMV: 0.179, warningTotal: 5, warningT1: 1, warningT2: 3, warningT3: 1, warningGMV: 0.012, notUnk: 61, reverted: 0, churn: 0 },
+        { date: "2026-02-09", totalMerchants: 453, unknownTotal: 84, unknownPct: 0.1854, unknownT1: 7, unknownT2: 27, unknownT3: 50, unknownGMV: 0.138, warningTotal: 5, warningT1: 1, warningT2: 3, warningT3: 1, warningGMV: 0.012, notUnk: 69, reverted: 0, churn: 0 },
+        { date: "2026-02-16", totalMerchants: 457, unknownTotal: 79, unknownPct: 0.1729, unknownT1: 2, unknownT2: 15, unknownT3: 62, unknownGMV: 0.099, warningTotal: 5, warningT1: 1, warningT2: 3, warningT3: 1, warningGMV: 0.011, notUnk: 64, reverted: 1, churn: 0 },
+        { date: "2026-02-23", totalMerchants: 458, unknownTotal: 65, unknownPct: 0.1419, unknownT1: 2, unknownT2: 14, unknownT3: 49, unknownGMV: 0.05, warningTotal: 5, warningT1: 1, warningT2: 3, warningT3: 1, warningGMV: 0.0058, notUnk: 58, reverted: 0, churn: 0 },
+        { date: "2026-03-02", totalMerchants: 458, unknownTotal: 69, unknownPct: 0.1507, unknownT1: 1, unknownT2: 25, unknownT3: 43, unknownGMV: 0.05, warningTotal: 5, warningT1: 1, warningT2: 1, warningT3: 3, warningGMV: 0.005, notUnk: 58, reverted: 0, churn: 1 },
+        { date: "2026-03-09", totalMerchants: 460, unknownTotal: 74, unknownPct: 0.1609, unknownT1: 3, unknownT2: 27, unknownT3: 44, unknownGMV: 0.05, warningTotal: 5, warningT1: 1, warningT2: 1, warningT3: 3, warningGMV: 0.0052, notUnk: 60, reverted: 0, churn: 0 },
+        { date: "2026-03-16", totalMerchants: 462, unknownTotal: 82, unknownPct: 0.1775, unknownT1: 5, unknownT2: 30, unknownT3: 47, unknownGMV: 0.06, warningTotal: 6, warningT1: 1, warningT2: 2, warningT3: 3, warningGMV: 0.005, notUnk: 62, reverted: 0, churn: 0 },
+        { date: "2026-03-23", totalMerchants: 471, unknownTotal: 62, unknownPct: 0.1316, unknownT1: 1, unknownT2: 17, unknownT3: 44, unknownGMV: 0.086, warningTotal: 6, warningT1: 1, warningT2: 2, warningT3: 3, warningGMV: 0.006, notUnk: 49, reverted: null, churn: null },
+        { date: "2026-06-30", totalMerchants: 476, unknownTotal: 17, unknownPct: 0.0357, unknownT1: 0, unknownT2: 6, unknownT3: 11, unknownGMV: 0.024, warningTotal: 6, warningT1: 1, warningT2: 2, warningT3: 3, warningGMV: 0.009, notUnk: 58, reverted: null, churn: null },
+      ];
+
+      const ACCOUNT_MANAGERS = [
+        { id: "jesica", displayName: "Jesica", tier: "T1", initials: "JS", series: [
+          { date: "2026-01-05", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-01-12", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-01-19", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-01-26", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-02", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-09", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-16", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-03-02", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-03-09", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-03-16", unknownQty: 1, unknownGMV: 0.276, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-23", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-06-30", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 0 },
+        ]},
+        { id: "gonzalo", displayName: "Gonzalo", tier: "T1", initials: "GO", series: [
+          { date: "2026-01-05", unknownQty: 1, unknownGMV: 0.031, warningQty: 1, warningGMV: 0.037, churn: 3 },
+          { date: "2026-01-12", unknownQty: 8, unknownGMV: 0.22, warningQty: 1, warningGMV: 0.063, churn: 1 },
+          { date: "2026-01-19", unknownQty: 13, unknownGMV: 0.352, warningQty: 1, warningGMV: 0.076, churn: 0 },
+          { date: "2026-01-26", unknownQty: 9, unknownGMV: 0.23, warningQty: 1, warningGMV: 0.071, churn: 3 },
+          { date: "2026-02-02", unknownQty: 6, unknownGMV: 0.32, warningQty: 1, warningGMV: 0.048, churn: 5 },
+          { date: "2026-02-09", unknownQty: 1, unknownGMV: 0.022, warningQty: 1, warningGMV: 0.068, churn: 5 },
+          { date: "2026-02-16", unknownQty: 1, unknownGMV: 0.013, warningQty: 1, warningGMV: 0.088, churn: 4 },
+          { date: "2026-02-23", unknownQty: 1, unknownGMV: 0.037, warningQty: 1, warningGMV: 0.037, churn: 4 },
+          { date: "2026-03-02", unknownQty: 0, unknownGMV: 0, warningQty: 1, warningGMV: 0.055, churn: 0 },
+          { date: "2026-03-09", unknownQty: 2, unknownGMV: 0.028, warningQty: 1, warningGMV: 0.07, churn: 2 },
+          { date: "2026-03-16", unknownQty: 0, unknownGMV: 0, warningQty: 1, warningGMV: 0.052, churn: 4 },
+          { date: "2026-03-23", unknownQty: 1, unknownGMV: 0.012, warningQty: 1, warningGMV: 0.032, churn: 1 },
+          { date: "2026-03-30", unknownQty: 0, unknownGMV: 0, warningQty: 1, warningGMV: 0.031, churn: 2 },
+        ]},
+        { id: "paula", displayName: "Paula", tier: "T1", initials: "PA", series: [
+          { date: "2026-01-05", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-01-12", unknownQty: 1, unknownGMV: 0.053, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-01-19", unknownQty: 7, unknownGMV: 0.303, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-01-26", unknownQty: 5, unknownGMV: 0.231, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-02-02", unknownQty: 3, unknownGMV: 0.066, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-09", unknownQty: 1, unknownGMV: 0.021, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-16", unknownQty: 1, unknownGMV: 0.02, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-23", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-03-02", unknownQty: 2, unknownGMV: 0.074, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-03-09", unknownQty: 3, unknownGMV: 0.042, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-03-16", unknownQty: 1, unknownGMV: 0.05, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-03-23", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-06-30", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 6 },
+        ]},
+        { id: "melisa", displayName: "Melisa", tier: "T2", initials: "ME", series: [
+          { date: "2026-01-05", unknownQty: 3, unknownGMV: 0.173, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-01-12", unknownQty: 6, unknownGMV: 0.217, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-01-19", unknownQty: 13, unknownGMV: 0.583, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-01-26", unknownQty: 11, unknownGMV: 0.542, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-02-02", unknownQty: 8, unknownGMV: 0.355, warningQty: 1, warningGMV: 0.023, churn: 3 },
+          { date: "2026-02-09", unknownQty: 3, unknownGMV: 0.26, warningQty: 1, warningGMV: 0.007, churn: 4 },
+          { date: "2026-02-16", unknownQty: 2, unknownGMV: 0.085, warningQty: 1, warningGMV: 0.003, churn: 4 },
+          { date: "2026-02-23", unknownQty: 2, unknownGMV: 0.077, warningQty: 1, warningGMV: 0.038, churn: 4 },
+          { date: "2026-03-02", unknownQty: 2, unknownGMV: 0.05, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-03-09", unknownQty: 2, unknownGMV: 0.046, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-16", unknownQty: 3, unknownGMV: 0.061, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-23", unknownQty: 2, unknownGMV: 0.04, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-06-30", unknownQty: 1, unknownGMV: 0.012, warningQty: 0, warningGMV: 0, churn: 6 },
+        ]},
+        { id: "juan-cruz", displayName: "Juan Cruz", tier: "T2", initials: "JC", series: [
+          { date: "2026-01-05", unknownQty: 3, unknownGMV: 0.114, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-01-12", unknownQty: 4, unknownGMV: 0.125, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-01-19", unknownQty: 6, unknownGMV: 0.229, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-01-26", unknownQty: 8, unknownGMV: 0.381, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-02-02", unknownQty: 7, unknownGMV: 0.188, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-02-09", unknownQty: 8, unknownGMV: 0.426, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-02-16", unknownQty: 6, unknownGMV: 0.43, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-02-23", unknownQty: 6, unknownGMV: 0.222, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-03-02", unknownQty: 6, unknownGMV: 0.177, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-03-09", unknownQty: 8, unknownGMV: 0.32, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-03-16", unknownQty: 5, unknownGMV: 0.274, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-23", unknownQty: 4, unknownGMV: 0.238, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-30", unknownQty: 1, unknownGMV: 0.088, warningQty: 0, warningGMV: 0, churn: 4 },
+        ]},
+        { id: "romina", displayName: "Romina", tier: "T2", initials: "RO", series: [
+          { date: "2026-01-05", unknownQty: 3, unknownGMV: 0.088, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-01-12", unknownQty: 2, unknownGMV: 0.029, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-01-19", unknownQty: 2, unknownGMV: 0.037, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-01-26", unknownQty: 5, unknownGMV: 0.113, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-02-02", unknownQty: 10, unknownGMV: 0.268, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-09", unknownQty: 4, unknownGMV: 0.18, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-02-16", unknownQty: 2, unknownGMV: 0.054, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-02-23", unknownQty: 1, unknownGMV: 0.038, warningQty: 0, warningGMV: 0, churn: 8 },
+          { date: "2026-03-02", unknownQty: 3, unknownGMV: 0.098, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-03-09", unknownQty: 2, unknownGMV: 0.013, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-03-16", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-03-23", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 0 },
+          { date: "2026-06-30", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 1 },
+        ]},
+        { id: "mariano", displayName: "Mariano", tier: "T2", initials: "MR", series: [
+          { date: "2026-01-05", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-01-12", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-01-19", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-01-26", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-02", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-09", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-16", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-02-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-03-02", unknownQty: 3, unknownGMV: 0.284, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-09", unknownQty: 4, unknownGMV: 0.368, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-16", unknownQty: 5, unknownGMV: 0.352, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-03-23", unknownQty: 3, unknownGMV: 0.161, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-06-30", unknownQty: 3, unknownGMV: 0.119, warningQty: 0, warningGMV: 0, churn: 5 },
+        ]},
+        { id: "julieta", displayName: "Julieta", tier: "T2", initials: "JU", series: [
+          { date: "2026-01-05", unknownQty: 5, unknownGMV: 0.17, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-01-12", unknownQty: 5, unknownGMV: 0.195, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-01-19", unknownQty: 3, unknownGMV: 0.097, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-01-26", unknownQty: 2, unknownGMV: 0.05, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-02-02", unknownQty: 3, unknownGMV: 0.032, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-02-09", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-02-16", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-02-23", unknownQty: 2, unknownGMV: 0.071, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-03-02", unknownQty: 6, unknownGMV: 0.252, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-03-09", unknownQty: 12, unknownGMV: 0.33, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-16", unknownQty: 9, unknownGMV: 0.374, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-03-23", unknownQty: 1, unknownGMV: 0.017, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-06-30", unknownQty: 1, unknownGMV: 0.032, warningQty: 0, warningGMV: 0, churn: 4 },
+        ]},
+        { id: "alfredo", displayName: "Alfredo", tier: "T2", initials: "AL", series: [
+          { date: "2026-01-05", unknownQty: 4, unknownGMV: 0.264, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-01-12", unknownQty: 8, unknownGMV: 0.284, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-01-19", unknownQty: 7, unknownGMV: 0.241, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-01-26", unknownQty: 8, unknownGMV: 0.356, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-02-02", unknownQty: 8, unknownGMV: 0.215, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-02-09", unknownQty: 8, unknownGMV: 0.21, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-02-16", unknownQty: 11, unknownGMV: 0.288, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-02-23", unknownQty: 4, unknownGMV: 0.097, warningQty: 0, warningGMV: 0, churn: 9 },
+          { date: "2026-03-02", unknownQty: 4, unknownGMV: 0.043, warningQty: 0, warningGMV: 0, churn: 9 },
+          { date: "2026-03-09", unknownQty: 5, unknownGMV: 0.086, warningQty: 0, warningGMV: 0, churn: 8 },
+          { date: "2026-03-16", unknownQty: 12, unknownGMV: 0.127, warningQty: 1, warningGMV: 0.003, churn: 9 },
+          { date: "2026-03-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-06-30", unknownQty: 1, unknownGMV: 0.039, warningQty: 1, warningGMV: 0.013, churn: 9 },
+        ]},
+        { id: "juan-pablo", displayName: "Juan Pablo", tier: "T3", initials: "JP", series: [
+          { date: "2026-01-05", unknownQty: 17, unknownGMV: 0.353, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-01-12", unknownQty: 18, unknownGMV: 0.459, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-01-19", unknownQty: 18, unknownGMV: 0.39, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-01-26", unknownQty: 18, unknownGMV: 0.376, warningQty: 0, warningGMV: 0, churn: 8 },
+          { date: "2026-02-02", unknownQty: 19, unknownGMV: 0.361, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-02-09", unknownQty: 22, unknownGMV: 0.421, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-02-16", unknownQty: 25, unknownGMV: 0.63, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-02-23", unknownQty: 27, unknownGMV: 0.675, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-02", unknownQty: 31, unknownGMV: 0.62, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-09", unknownQty: 24, unknownGMV: 0.643, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-16", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-03-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-06-30", unknownQty: 4, unknownGMV: 0.098, warningQty: 0, warningGMV: 0, churn: 4 },
+        ]},
+        { id: "gian", displayName: "Gian", tier: "T3", initials: "GN", series: [
+          { date: "2026-01-05", unknownQty: 2, unknownGMV: 0.045, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-01-12", unknownQty: 4, unknownGMV: 0.129, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-01-19", unknownQty: 6, unknownGMV: 0.253, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-01-26", unknownQty: 7, unknownGMV: 0.316, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-02", unknownQty: 8, unknownGMV: 0.286, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-09", unknownQty: 5, unknownGMV: 0.116, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-02-16", unknownQty: 5, unknownGMV: 0.173, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-02-23", unknownQty: 5, unknownGMV: 0.147, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-02", unknownQty: 2, unknownGMV: 0.064, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-09", unknownQty: 2, unknownGMV: 0.048, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-16", unknownQty: 8, unknownGMV: 0.173, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-06-30", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 5 },
+        ]},
+        { id: "hache", displayName: "Hache", tier: "T3", initials: "HA", series: [
+          { date: "2026-01-05", unknownQty: 3, unknownGMV: 0.083, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-01-12", unknownQty: 3, unknownGMV: 0.048, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-01-19", unknownQty: 4, unknownGMV: 0.094, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-01-26", unknownQty: 2, unknownGMV: 0.06, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-02", unknownQty: 4, unknownGMV: 0.237, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-02-09", unknownQty: 4, unknownGMV: 0.17, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-02-16", unknownQty: 3, unknownGMV: 0.076, warningQty: 0, warningGMV: 0, churn: 2 },
+          { date: "2026-02-23", unknownQty: 8, unknownGMV: 0.205, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-03-02", unknownQty: 2, unknownGMV: 0.141, warningQty: 1, warningGMV: 0.03, churn: null },
+          { date: "2026-03-09", unknownQty: 2, unknownGMV: 0.031, warningQty: 1, warningGMV: 0.016, churn: 2 },
+          { date: "2026-03-16", unknownQty: 8, unknownGMV: 0.122, warningQty: 1, warningGMV: 0.006, churn: 0 },
+          { date: "2026-03-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-06-30", unknownQty: 0, unknownGMV: 0, warningQty: 1, warningGMV: 0.016, churn: 3 },
+        ]},
+        { id: "florencia", displayName: "Florencia", tier: "T3", initials: "FL", series: [
+          { date: "2026-01-05", unknownQty: 3, unknownGMV: 0.265, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-01-12", unknownQty: 4, unknownGMV: 0.095, warningQty: 0, warningGMV: 0, churn: 6 },
+          { date: "2026-01-19", unknownQty: 4, unknownGMV: 0.093, warningQty: 0, warningGMV: 0, churn: 9 },
+          { date: "2026-01-26", unknownQty: 6, unknownGMV: 0.107, warningQty: 0, warningGMV: 0, churn: 9 },
+          { date: "2026-02-02", unknownQty: 5, unknownGMV: 0.101, warningQty: 0, warningGMV: 0, churn: 10 },
+          { date: "2026-02-09", unknownQty: 4, unknownGMV: 0.107, warningQty: 0, warningGMV: 0, churn: 8 },
+          { date: "2026-02-16", unknownQty: 3, unknownGMV: 0.087, warningQty: 0, warningGMV: 0, churn: 7 },
+          { date: "2026-02-23", unknownQty: 3, unknownGMV: 0.081, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-02", unknownQty: 1, unknownGMV: 0.016, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-09", unknownQty: 1, unknownGMV: 0.017, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-03-16", unknownQty: 2, unknownGMV: 0.022, warningQty: 0, warningGMV: 0, churn: 3 },
+          { date: "2026-03-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-06-30", unknownQty: 0, unknownGMV: 0, warningQty: 0, warningGMV: 0, churn: 1 },
+        ]},
+        { id: "arianny", displayName: "Arianny", tier: "T3", initials: "AR", series: [
+          { date: "2026-01-05", unknownQty: 3, unknownGMV: 0.067, warningQty: 0, warningGMV: 0, churn: 4 },
+          { date: "2026-01-12", unknownQty: 1, unknownGMV: 0.028, warningQty: 0, warningGMV: 0, churn: 8 },
+          { date: "2026-01-19", unknownQty: 1, unknownGMV: 0.023, warningQty: 0, warningGMV: 0, churn: 9 },
+          { date: "2026-01-26", unknownQty: 5, unknownGMV: 0.111, warningQty: 0, warningGMV: 0, churn: 5 },
+          { date: "2026-02-02", unknownQty: 6, unknownGMV: 0.112, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-02-09", unknownQty: 11, unknownGMV: 0.175, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-02-16", unknownQty: 14, unknownGMV: 0.237, warningQty: 1, warningGMV: 0.001, churn: 1 },
+          { date: "2026-02-23", unknownQty: 4, unknownGMV: 0.07, warningQty: 0, warningGMV: 0, churn: 1 },
+          { date: "2026-03-02", unknownQty: 5, unknownGMV: 0.075, warningQty: 1, warningGMV: 0.001, churn: 1 },
+          { date: "2026-03-09", unknownQty: 5, unknownGMV: 0.081, warningQty: 1, warningGMV: 0.001, churn: 3 },
+          { date: "2026-03-16", unknownQty: 7, unknownGMV: 0.095, warningQty: 1, warningGMV: 0.001, churn: 1 },
+          { date: "2026-03-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-06-30", unknownQty: 2, unknownGMV: 0.044, warningQty: 1, warningGMV: 0.022, churn: 4 },
+        ]},
+        { id: "agostina", displayName: "Agostina", tier: "T3", initials: "AG", series: [
+          { date: "2026-01-05", unknownQty: 4, unknownGMV: 0.194, warningQty: 1, warningGMV: 0.036, churn: 5 },
+          { date: "2026-01-12", unknownQty: 8, unknownGMV: 0.357, warningQty: 1, warningGMV: 0.038, churn: 4 },
+          { date: "2026-01-19", unknownQty: 9, unknownGMV: 0.249, warningQty: 1, warningGMV: 0.028, churn: 2 },
+          { date: "2026-01-26", unknownQty: 9, unknownGMV: 0.269, warningQty: 1, warningGMV: 0.03, churn: 3 },
+          { date: "2026-02-02", unknownQty: 11, unknownGMV: 0.276, warningQty: 1, warningGMV: 0.032, churn: 3 },
+          { date: "2026-02-09", unknownQty: 4, unknownGMV: 0.168, warningQty: 1, warningGMV: 0.03, churn: 6 },
+          { date: "2026-02-16", unknownQty: 3, unknownGMV: 0.1, warningQty: 1, warningGMV: 0.06, churn: null },
+          { date: "2026-02-23", unknownQty: 5, unknownGMV: 0.111, warningQty: 1, warningGMV: 0.028, churn: 4 },
+          { date: "2026-03-02", unknownQty: 5, unknownGMV: 0.127, warningQty: 1, warningGMV: 0.035, churn: 4 },
+          { date: "2026-03-09", unknownQty: 6, unknownGMV: 0.206, warningQty: 1, warningGMV: 0.028, churn: 5 },
+          { date: "2026-03-16", unknownQty: 11, unknownGMV: 0.206, warningQty: 1, warningGMV: 0.022, churn: 4 },
+          { date: "2026-03-23", unknownQty: null, unknownGMV: null, warningQty: null, warningGMV: null, churn: null },
+          { date: "2026-06-30", unknownQty: 3, unknownGMV: 0.075, warningQty: 1, warningGMV: 0.031, churn: 6 },
+        ]},
+      ];
+
+      const TIER_META = {
+        T1: { label: "Tier 1", description: "Cuentas estratégicas. Alta criticidad y foco comercial directo." },
+        T2: { label: "Tier 2", description: "Cuentas de alto impacto con seguimiento semanal." },
+        T3: { label: "Tier 3", description: "Base amplia de cuentas con atención gestionada por cartera." },
+      };
+      const TIER_COLORS = { T1: "#BFDBFE", T2: "#60A5FA", T3: "#3B82F6" };
+    </script>
+
+    <!-- ================= LOGIC ================= -->
+    <script>
+      // ========= Utils =========
+      const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+      function formatDateShort(iso) {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return `${d.getUTCDate()} ${MESES[d.getUTCMonth()]}`;
+      }
+      function formatPct(v, decimals = 1) {
+        if (v === null || v === undefined || isNaN(v)) return "—";
+        return `${(v * 100).toFixed(decimals)}%`;
+      }
+      function formatNumber(v) {
+        if (v === null || v === undefined || isNaN(v)) return "—";
+        return Math.round(v).toString();
+      }
+      function amsByTier(tier) {
+        return ACCOUNT_MANAGERS.filter((a) => a.tier === tier);
+      }
+      function deltaAgainstFirst(arr) {
+        const nums = arr.filter((x) => typeof x === "number");
+        if (nums.length < 2) return { abs: null };
+        return { abs: nums[nums.length - 1] - nums[0] };
+      }
+      function latestNonNull(series, key) {
+        for (let i = series.length - 1; i >= 0; i--) {
+          if (series[i][key] !== null && series[i][key] !== undefined) return series[i][key];
+        }
+        return null;
+      }
+      function buildSegmentAverages(tier, key) {
+        const ams = amsByTier(tier);
+        if (ams.length === 0) return [];
+        const dates = Array.from(new Set(ams.flatMap((a) => a.series.map((p) => p.date)))).sort();
+        return dates.map((date) => {
+          const vals = ams
+            .map((a) => a.series.find((p) => p.date === date))
+            .filter(Boolean)
+            .map((p) => p[key])
+            .filter((v) => typeof v === "number");
+          return {
+            date,
+            value: vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null,
+          };
+        });
+      }
+
+      // ========= Reveal animations =========
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // ========= Navbar scroll effect =========
+      const navbar = document.getElementById("navbar");
+      const navLogo = document.getElementById("nav-logo");
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scrolled = window.scrollY > 120;
+          if (scrolled) {
+            navbar.classList.add("border-line", "bg-ink-950/80", "backdrop-blur-xl");
+            navbar.classList.remove("border-transparent", "bg-transparent");
+            navLogo.classList.remove("opacity-0", "pointer-events-none");
+          } else {
+            navbar.classList.remove("border-line", "bg-ink-950/80", "backdrop-blur-xl");
+            navbar.classList.add("border-transparent", "bg-transparent");
+            navLogo.classList.add("opacity-0", "pointer-events-none");
+          }
+        },
+        { passive: true }
+      );
+
+      // ========= Targets banner =========
+      const TARGET_ITEMS = [
+        { title: "Merchants", target: "600", subtitle: "Base total al cierre Q1", iconPath: "M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2H3V7Z M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z M8 13h8" },
+        { title: "Unknown", target: "≤ 10% base · < 5% GMV", subtitle: "Merchants sin señal comercial", iconPath: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.9.4-1.5 1-1.5 1.9V14" },
+        { title: "Warning", target: "< 5% del GMV", subtitle: "Cuentas en caída reciente", iconPath: "M12 3 2.5 20h19L12 3Z M12 10v5" },
+        { title: "Churn", target: "0 merchants", subtitle: "Cero bajas comprometidas", iconPath: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z m-3 6 6 6 m0-6-6 6" },
+      ];
+      const targetsGrid = document.getElementById("targets-grid");
+      TARGET_ITEMS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "reveal glass glass-hover group relative flex h-full flex-col rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1";
+        card.style.transitionDelay = `${idx * 80}ms`;
+        card.innerHTML = `
+          <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-accent/10 text-accent-400 transition-transform duration-300 group-hover:scale-110 group-hover:border-accent-400/60">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+              ${item.iconPath.split(" M").map((p, i) => `<path d="${i === 0 ? p : "M" + p}" />`).join("")}
+            </svg>
+          </div>
+          <div class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">${item.title}</div>
+          <div class="mt-2 text-2xl font-bold text-foreground md:text-3xl">${item.target}</div>
+          <div class="mt-2 text-sm leading-relaxed text-muted">${item.subtitle}</div>`;
+        targetsGrid.appendChild(card);
+        io.observe(card);
+      });
+
+      // ========= Global section (stats + charts) =========
+      function renderGlobalStats() {
+        const latest = GLOBAL_DATA[GLOBAL_DATA.length - 1];
+        const first = GLOBAL_DATA[0];
+        const merchDelta = deltaAgainstFirst(GLOBAL_DATA.map((p) => p.totalMerchants));
+        const unkDelta = deltaAgainstFirst(GLOBAL_DATA.map((p) => p.unknownPct));
+        const warnSeries = GLOBAL_DATA.map((p) => p.warningGMV).filter((x) => typeof x === "number");
+        const warnDelta = deltaAgainstFirst(warnSeries);
+        const totalChurn = GLOBAL_DATA.reduce((s, p) => s + (typeof p.churn === "number" ? p.churn : 0), 0);
+
+        const stats = [
+          { label: "Merchants", value: formatNumber(latest.totalMerchants), target: `${TARGETS.totalMerchants} a fin de Q1`, hint: `desde ${formatNumber(first.totalMerchants)}`, delta: merchDelta.abs !== null ? { text: `${merchDelta.abs >= 0 ? "+" : ""}${formatNumber(merchDelta.abs)}`, positive: merchDelta.abs >= 0 } : null, tone: "success" },
+          { label: "Unknown · base", value: formatPct(latest.unknownPct), target: `≤ ${formatPct(TARGETS.unknownShareMerchantsMax, 0)} base`, hint: `${formatNumber(latest.unknownTotal)} merchants`, delta: unkDelta.abs !== null ? { text: `${unkDelta.abs >= 0 ? "+" : ""}${formatPct(unkDelta.abs, 1)}`, positive: unkDelta.abs <= 0 } : null, tone: latest.unknownPct <= TARGETS.unknownShareMerchantsMax ? "success" : "warning" },
+          { label: "Warning · GMV", value: formatPct(latest.warningGMV ?? 0), target: `< ${formatPct(TARGETS.warningShareGmvMax, 0)} GMV`, hint: `${formatNumber(latest.warningTotal)} merchants`, delta: warnDelta.abs !== null ? { text: `${warnDelta.abs >= 0 ? "+" : ""}${formatPct(warnDelta.abs, 2)}`, positive: warnDelta.abs <= 0 } : null, tone: (latest.warningGMV ?? 0) <= TARGETS.warningShareGmvMax ? "success" : "warning" },
+          { label: "Churn acumulado", value: formatNumber(totalChurn), target: "0 merchants en Q1", hint: "merchants bajados", tone: totalChurn === 0 ? "success" : totalChurn <= 1 ? "warning" : "danger" },
+        ];
+
+        const toneBg = { default: "bg-accent-400", success: "bg-success", warning: "bg-warning", danger: "bg-danger" };
+        const grid = document.getElementById("global-stats");
+        stats.forEach((s, idx) => {
+          const card = document.createElement("div");
+          card.className = "reveal glass glass-hover group relative flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5";
+          card.style.transitionDelay = `${idx * 80}ms`;
+          const deltaHtml = s.delta
+            ? `<span class="inline-flex items-center gap-1 font-medium ${s.delta.positive ? "text-success" : "text-danger"}">
+                <svg class="h-3.5 w-3.5 ${s.delta.positive ? "" : "rotate-180"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+                ${s.delta.text}
+              </span>`
+            : "";
+          card.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full ${toneBg[s.tone] || toneBg.default}"></span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">${s.label}</span>
+            </div>
+            <div class="mt-4 text-3xl font-bold text-foreground md:text-4xl">${s.value}</div>
+            <div class="mt-2 flex items-center gap-2 text-sm">${deltaHtml}<span class="text-muted">${s.hint || ""}</span></div>
+            <div class="mt-5 rounded-xl border border-line bg-surface-raised px-3 py-2 text-xs text-muted">
+              <span class="font-semibold text-foreground">Target:</span> ${s.target}
+            </div>`;
+          grid.appendChild(card);
+          io.observe(card);
+        });
+
+        // Base badge + merchants hint
+        document.getElementById("base-badge").textContent = `Base: ${formatNumber(latest.totalMerchants)}`;
+        document.getElementById("merchants-hint").textContent = `De ${formatNumber(first.totalMerchants)} a ${formatNumber(latest.totalMerchants)} merchants activos.`;
+
+        // Footer summary
+        const unkSeries = GLOBAL_DATA.map((p) => p.unknownGMV).filter((x) => typeof x === "number");
+        document.getElementById("global-footer").innerHTML = `
+          <div><span class="font-semibold text-foreground">${unkSeries.length}</span> puntos semanales reportados.</div>
+          <div>Último dato: <span class="font-semibold text-foreground">${latest.date}</span></div>
+          <div>Unknown GMV actual: <span class="font-semibold text-foreground">${formatPct(latest.unknownGMV ?? 0)}</span> · Warning GMV: <span class="font-semibold text-foreground">${formatPct(latest.warningGMV ?? 0)}</span></div>`;
+      }
+      renderGlobalStats();
+
+      // ========= Charts (Recharts via React) =========
+      const R = window.Recharts;
+      const e = React.createElement;
+
+      function CustomTooltip({ active, payload, label, format, seriesMeta }) {
+        if (!active || !payload || !payload.length) return null;
+        return e(
+          "div",
+          { className: "rounded-xl border border-line-strong bg-ink-900/95 px-3 py-2 text-xs shadow-xl backdrop-blur" },
+          e("div", { className: "mb-1 font-semibold text-foreground" }, formatDateShort(String(label))),
+          payload.map((p) =>
+            e(
+              "div",
+              { key: String(p.dataKey), className: "flex items-center gap-2" },
+              e("span", { className: "h-2 w-2 rounded-full", style: { backgroundColor: p.color } }),
+              e("span", { className: "text-muted" }, (seriesMeta.find((s) => s.key === p.dataKey)?.label || p.dataKey) + ":"),
+              e("span", { className: "font-semibold text-foreground" }, format === "pct" ? formatPct(p.value, 1) : formatNumber(p.value))
+            )
+          )
+        );
+      }
+
+      function TrendChart({ series, valueFormat, targetLine, height, gradientId }) {
+        const dateMap = new Map();
+        series.forEach((s) => s.data.forEach((p) => {
+          if (!dateMap.has(p.date)) dateMap.set(p.date, { date: p.date });
+          dateMap.get(p.date)[s.key] = p.value;
+        }));
+        const data = Array.from(dateMap.values()).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        const isArea = series.some((s) => s.type === "area");
+        const ChartComp = isArea ? R.AreaChart : R.LineChart;
+
+        return e(
+          R.ResponsiveContainer,
+          { width: "100%", height: height || 260 },
+          e(
+            ChartComp,
+            { data, margin: { top: 12, right: 16, left: 0, bottom: 8 } },
+            e(
+              "defs",
+              null,
+              e(
+                "linearGradient",
+                { id: gradientId, x1: "0", y1: "0", x2: "0", y2: "1" },
+                e("stop", { offset: "0%", stopColor: "#60A5FA", stopOpacity: 0.35 }),
+                e("stop", { offset: "100%", stopColor: "#60A5FA", stopOpacity: 0 })
+              )
+            ),
+            e(R.CartesianGrid, { strokeDasharray: "3 6", stroke: "rgba(255,255,255,0.08)", vertical: false }),
+            e(R.XAxis, { dataKey: "date", tickFormatter: (v) => formatDateShort(String(v)), tickLine: false, axisLine: false, tick: { fill: "#A6B3D1", fontSize: 12 }, tickMargin: 10 }),
+            e(R.YAxis, { tickFormatter: (v) => (valueFormat === "pct" ? formatPct(Number(v), 1) : formatNumber(Number(v))), tickLine: false, axisLine: false, tick: { fill: "#A6B3D1", fontSize: 12 }, width: 52 }),
+            e(R.Tooltip, { cursor: { stroke: "rgba(96,165,250,0.3)", strokeWidth: 1 }, content: (props) => e(CustomTooltip, { ...props, format: valueFormat, seriesMeta: series }) }),
+            targetLine ? e(R.ReferenceLine, { y: targetLine.value, stroke: "#34D399", strokeDasharray: "4 4", label: { value: targetLine.label, position: "insideTopRight", fill: "#34D399", fontSize: 11, fontWeight: 600 } }) : null,
+            ...series.map((s) =>
+              s.type === "area"
+                ? e(R.Area, { key: s.key, type: "monotone", dataKey: s.key, stroke: s.color, strokeWidth: 2.25, fill: `url(#${gradientId})`, dot: { r: 3, fill: s.color, strokeWidth: 0 }, activeDot: { r: 5 }, connectNulls: true })
+                : e(R.Line, { key: s.key, type: "monotone", dataKey: s.key, stroke: s.color, strokeWidth: 2.25, strokeDasharray: s.strokeDasharray, dot: { r: 3, fill: s.color, strokeWidth: 0 }, activeDot: { r: 5 }, connectNulls: true })
+            )
+          )
+        );
+      }
+
+      function renderChart(elId, series, opts) {
+        ReactDOM.createRoot(document.getElementById(elId)).render(
+          e(TrendChart, { series, valueFormat: opts.valueFormat, targetLine: opts.targetLine, height: opts.height, gradientId: opts.gradientId })
+        );
+      }
+
+      // Unknown %
+      renderChart("chart-unk-pct", [{ key: "pct", label: "% base", color: "#60A5FA", type: "area", data: GLOBAL_DATA.map((p) => ({ date: p.date, value: p.unknownPct })) }], { valueFormat: "pct", targetLine: { value: TARGETS.unknownShareMerchantsMax, label: "Target 10%" }, height: 240, gradientId: "g-unk-pct" });
+      // GMV riesgo
+      renderChart("chart-gmv-risk",
+        [
+          { key: "unk", label: "Unknown GMV", color: "#60A5FA", data: GLOBAL_DATA.map((p) => ({ date: p.date, value: p.unknownGMV })) },
+          { key: "warn", label: "Warning GMV", color: "#FBBF24", data: GLOBAL_DATA.map((p) => ({ date: p.date, value: p.warningGMV })) },
+        ],
+        { valueFormat: "pct", targetLine: { value: TARGETS.unknownShareGmvMax, label: "Target 5%" }, height: 240, gradientId: "g-gmv" }
+      );
+      // Tiers
+      renderChart("chart-tiers",
+        [
+          { key: "t1", label: "T1", color: "#93C5FD", data: GLOBAL_DATA.map((p) => ({ date: p.date, value: p.unknownT1 })) },
+          { key: "t2", label: "T2", color: "#60A5FA", data: GLOBAL_DATA.map((p) => ({ date: p.date, value: p.unknownT2 })) },
+          { key: "t3", label: "T3", color: "#3B82F6", data: GLOBAL_DATA.map((p) => ({ date: p.date, value: p.unknownT3 })) },
+        ],
+        { valueFormat: "int", height: 240, gradientId: "g-tiers" }
+      );
+      // Merchants
+      renderChart("chart-merchants", [{ key: "merch", label: "Merchants", color: "#BFDBFE", type: "area", data: GLOBAL_DATA.map((p) => ({ date: p.date, value: p.totalMerchants })) }], { valueFormat: "int", targetLine: { value: TARGETS.totalMerchants, label: "Target 600" }, height: 240, gradientId: "g-merch" });
+
+      // ========= Segmentos =========
+      function renderTiers() {
+        const tiersGrid = document.getElementById("tiers-grid");
+        ["T1", "T2", "T3"].forEach((tier, idx) => {
+          const ams = amsByTier(tier);
+          const unkAvg = buildSegmentAverages(tier, "unknownGMV");
+          const warnAvg = buildSegmentAverages(tier, "warningGMV");
+          const latestUnk = [...unkAvg].reverse().find((p) => p.value !== null)?.value ?? 0;
+          const latestWarn = [...warnAvg].reverse().find((p) => p.value !== null)?.value ?? 0;
+          const totalChurn = ams.reduce((acc, am) => acc + am.series.reduce((c, p) => c + (typeof p.churn === "number" ? p.churn : 0), 0), 0);
+          const color = TIER_COLORS[tier];
+          const card = document.createElement("div");
+          card.className = "reveal glass glass-hover group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1";
+          card.style.transitionDelay = `${idx * 80}ms`;
+          const amPills = ams.map((a) => `
+            <a href="#am-${a.id}" onclick="selectAm('${a.id}'); return false;" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-raised px-2.5 py-1 text-xs font-medium text-muted transition-all duration-300 hover:border-accent-400/60 hover:text-foreground">
+              <span class="inline-flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold text-ink-950" style="background-color: ${color}">${a.initials}</span>
+              ${a.displayName}
+            </a>`).join("");
+          card.innerHTML = `
+            <div class="mb-4 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold" style="border-color: ${color}80; color: ${color};">
+                <span class="h-1.5 w-1.5 rounded-full" style="background-color: ${color}"></span>
+                ${TIER_META[tier].label}
+              </span>
+              <span class="text-xs text-muted">${ams.length} AMs</span>
+            </div>
+            <p class="text-sm text-muted">${TIER_META[tier].description}</p>
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="rounded-xl border border-line bg-surface-raised px-3 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Unknown GMV</div>
+                <div class="mt-1 text-lg font-bold text-foreground">${formatPct(latestUnk)}</div>
+              </div>
+              <div class="rounded-xl border border-line bg-surface-raised px-3 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Warning GMV</div>
+                <div class="mt-1 text-lg font-bold text-foreground">${formatPct(latestWarn)}</div>
+              </div>
+              <div class="rounded-xl border border-line bg-surface-raised px-3 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Churn Q1</div>
+                <div class="mt-1 text-lg font-bold text-foreground">${totalChurn}</div>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-1.5">${amPills}</div>`;
+          tiersGrid.appendChild(card);
+          io.observe(card);
+        });
+
+        // Legend
+        document.getElementById("tiers-legend").innerHTML = ["T1", "T2", "T3"]
+          .map((t) => `<span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background-color: ${TIER_COLORS[t]}"></span>${t}</span>`)
+          .join("");
+
+        // Chart comparativo
+        renderChart("chart-tiers-comp",
+          ["T1", "T2", "T3"].map((t) => ({ key: t, label: TIER_META[t].label, color: TIER_COLORS[t], data: buildSegmentAverages(t, "unknownGMV") })),
+          { valueFormat: "pct", height: 280, gradientId: "g-tiers-comp" }
+        );
+      }
+      renderTiers();
+
+      // ========= AM Explorer (React) =========
+      const useState = React.useState;
+      const useMemo = React.useMemo;
+      const METRICS = [
+        { id: "unknownGMV", label: "Unknown · GMV", description: "Share de GMV en cuentas Unknown", format: "pct", accent: "#60A5FA" },
+        { id: "unknownQty", label: "Unknown · Qty", description: "Cantidad de merchants Unknown", format: "int", accent: "#BFDBFE" },
+        { id: "warningGMV", label: "Warning · GMV", description: "Share de GMV en cuentas Warning", format: "pct", accent: "#FBBF24" },
+        { id: "churn", label: "Churn", description: "Merchants churneados en la semana", format: "int", accent: "#F87171" },
+      ];
+
+      function AmExplorer({ initialAmId }) {
+        const [selectedId, setSelectedId] = useState(initialAmId || ACCOUNT_MANAGERS[0].id);
+        const [metric, setMetric] = useState("unknownGMV");
+        window.__setAm = setSelectedId;
+
+        const selected = ACCOUNT_MANAGERS.find((a) => a.id === selectedId) || ACCOUNT_MANAGERS[0];
+        const metricMeta = METRICS.find((m) => m.id === metric);
+        const segmentPeers = amsByTier(selected.tier).filter((a) => a.id !== selected.id);
+
+        const tracks = useMemo(() => {
+          return [
+            { key: "am", label: selected.displayName, color: metricMeta.accent, data: selected.series.map((p) => ({ date: p.date, value: p[metric] ?? null })), type: "line" },
+            { key: "avg", label: `Promedio ${selected.tier}`, color: "#6E7FA8", strokeDasharray: "6 4", data: buildSegmentAverages(selected.tier, metric), type: "line" },
+          ];
+        }, [selectedId, metric]);
+
+        const latestVal = latestNonNull(selected.series, metric);
+        const avgAtLatest = [...buildSegmentAverages(selected.tier, metric)].reverse().find((p) => p.value !== null)?.value ?? null;
+        const diffVsAvg = typeof latestVal === "number" && typeof avgAtLatest === "number" ? latestVal - avgAtLatest : null;
+        const totalChurn = selected.series.reduce((acc, p) => acc + (typeof p.churn === "number" ? p.churn : 0), 0);
+        const latestUnkGmv = latestNonNull(selected.series, "unknownGMV");
+        const latestWarnGmv = latestNonNull(selected.series, "warningGMV");
+
+        const groups = ["T1", "T2", "T3"].map((t) => ({ tier: t, ams: amsByTier(t) }));
+
+        return e("div", { className: "flex flex-col gap-6 lg:flex-row lg:items-stretch" },
+          // Sidebar
+          e("div", { className: "w-full lg:w-80 xl:w-96" },
+            e("div", { className: "glass rounded-2xl p-5" },
+              e("div", { className: "mb-4" },
+                e("div", { className: "text-[11px] font-semibold uppercase tracking-[0.2em] text-muted" }, "Seleccioná un AM"),
+                e("div", { className: "mt-1 text-sm text-muted" }, "Comparamos su evolución vs promedio del segmento.")
+              ),
+              e("div", { className: "max-h-[520px] space-y-5 overflow-y-auto pr-1" },
+                groups.map((g) =>
+                  e("div", { key: g.tier },
+                    e("div", { className: "mb-2 flex items-center gap-2" },
+                      e("span", { className: "inline-flex h-1.5 w-1.5 rounded-full", style: { backgroundColor: TIER_COLORS[g.tier] } }),
+                      e("span", { className: "text-[10px] font-semibold uppercase tracking-[0.22em] text-muted" }, TIER_META[g.tier].label)
+                    ),
+                    e("div", { className: "flex flex-col gap-1.5" },
+                      g.ams.map((am) => {
+                        const active = am.id === selected.id;
+                        return e(
+                          "button",
+                          {
+                            key: am.id, type: "button", onClick: () => setSelectedId(am.id),
+                            className: "flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-all duration-300 " +
+                              (active ? "border-accent-400/60 bg-accent/15 text-foreground" : "border-line bg-surface-raised text-foreground/90 hover:-translate-y-0.5 hover:border-accent-400/40 hover:bg-surface-hover"),
+                          },
+                          e("span", { className: "inline-flex items-center gap-2" },
+                            e("span", { className: "inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-ink-950", style: { backgroundColor: TIER_COLORS[g.tier] } }, am.initials),
+                            e("span", { className: "font-medium" }, am.displayName)
+                          ),
+                          active ? e("span", { className: "text-xs font-semibold text-accent-300" }, "Viendo") : null
+                        );
+                      })
+                    )
+                  )
+                )
+              )
+            )
+          ),
+          // Main panel
+          e("div", { className: "flex-1 space-y-4" },
+            e("div", { className: "glass rounded-2xl p-6" },
+              e("div", { className: "flex flex-col gap-4 md:flex-row md:items-start md:justify-between" },
+                e("div", { className: "flex items-start gap-4" },
+                  e("div", { className: "flex h-14 w-14 items-center justify-center rounded-2xl text-lg font-bold text-ink-950", style: { backgroundColor: TIER_COLORS[selected.tier] } }, selected.initials),
+                  e("div", null,
+                    e("div", { className: "flex items-center gap-2" },
+                      e("h3", { className: "text-2xl font-bold text-foreground" }, selected.displayName),
+                      e("span", { className: "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em]", style: { borderColor: TIER_COLORS[selected.tier] + "80", color: TIER_COLORS[selected.tier] } }, TIER_META[selected.tier].label)
+                    ),
+                    e("p", { className: "mt-1 text-sm text-muted" }, `${segmentPeers.length} pares en el segmento · ${selected.series.length} puntos reportados`)
+                  )
+                ),
+                e("div", { className: "grid grid-cols-3 gap-2 md:gap-3" },
+                  [
+                    { label: "Unknown GMV", value: formatPct(latestUnkGmv) },
+                    { label: "Warning GMV", value: formatPct(latestWarnGmv) },
+                    { label: "Churn Q1", value: formatNumber(totalChurn) },
+                  ].map((m, i) =>
+                    e("div", { key: i, className: "min-w-[96px] rounded-xl border border-line bg-surface-raised px-3 py-2" },
+                      e("div", { className: "text-[10px] font-semibold uppercase tracking-[0.18em] text-muted" }, m.label),
+                      e("div", { className: "mt-1 text-sm font-bold text-foreground" }, m.value)
+                    )
+                  )
+                )
+              ),
+              e("div", { className: "mt-6 flex flex-wrap gap-2" },
+                METRICS.map((m) => {
+                  const active = m.id === metric;
+                  return e(
+                    "button",
+                    {
+                      key: m.id, type: "button", onClick: () => setMetric(m.id),
+                      className: "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 " +
+                        (active ? "border-accent-400/60 bg-accent/20 text-foreground" : "border-line bg-surface-raised text-muted hover:border-accent-400/40 hover:text-foreground"),
+                    },
+                    e("span", { className: "h-1.5 w-1.5 rounded-full", style: { backgroundColor: m.accent } }),
+                    m.label
+                  );
+                })
+              ),
+              e("div", { className: "mt-6 rounded-2xl border border-line bg-surface-raised p-4" },
+                e("div", { className: "grid grid-cols-1 gap-3 md:grid-cols-3" },
+                  e("div", null,
+                    e("div", { className: "text-[10px] font-semibold uppercase tracking-[0.2em] text-muted" }, "Métrica seleccionada"),
+                    e("div", { className: "mt-1 text-base font-bold text-foreground" }, metricMeta.label),
+                    e("div", { className: "text-xs text-muted" }, metricMeta.description)
+                  ),
+                  e("div", null,
+                    e("div", { className: "text-[10px] font-semibold uppercase tracking-[0.2em] text-muted" }, `Último valor · ${selected.displayName}`),
+                    e("div", { className: "mt-1 text-base font-bold text-foreground" }, metricMeta.format === "pct" ? formatPct(latestVal) : formatNumber(latestVal))
+                  ),
+                  e("div", null,
+                    e("div", { className: "text-[10px] font-semibold uppercase tracking-[0.2em] text-muted" }, `Último valor · promedio ${selected.tier}`),
+                    e("div", { className: "mt-1 flex items-center gap-2 text-base font-bold text-foreground" },
+                      metricMeta.format === "pct" ? formatPct(avgAtLatest) : formatNumber(avgAtLatest),
+                      diffVsAvg !== null
+                        ? e("span", { className: "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold " + (diffVsAvg <= 0 ? "bg-success/15 text-success" : "bg-warning/15 text-warning") }, diffVsAvg <= 0 ? "Mejor que promedio" : "Sobre promedio")
+                        : null
+                    )
+                  )
+                )
+              ),
+              e("div", { className: "mt-6" },
+                e(TrendChart, { series: tracks, valueFormat: metricMeta.format, height: 300, gradientId: `g-${selected.id}-${metric}` })
+              )
+            )
+          )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("ams")).render(e(AmExplorer, null));
+      window.selectAm = (id) => {
+        if (typeof window.__setAm === "function") window.__setAm(id);
+        document.getElementById("ams-wrapper").scrollIntoView({ behavior: "smooth" });
+      };
+
+      // ========= Ecosistema =========
+      const ECO_PRODUCTS = [
+        { name: "Pago Nube", description: "Procesamiento de pagos integrado con checkout optimizado." },
+        { name: "Envío Nube", description: "Logística integrada con tarifas preferenciales y tracking." },
+        { name: "Chat Nube", description: "Conversaciones con clientes centralizadas en un solo lugar." },
+        { name: "Marketing Nube", description: "Campañas, emailing y automatizaciones para fidelizar." },
+      ];
+      const ecoGrid = document.getElementById("eco-grid");
+      ECO_PRODUCTS.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "reveal glass glass-hover group flex h-full flex-col rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1";
+        card.style.transitionDelay = `${idx * 80}ms`;
+        card.innerHTML = `
+          <span class="mb-5 inline-flex w-fit items-center rounded-full border border-line-strong bg-surface-raised px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">${p.name}</span>
+          <p class="text-sm leading-relaxed text-muted">${p.description}</p>`;
+        ecoGrid.appendChild(card);
+        io.observe(card);
+      });
+    </script>
+  </body>
+</html>
